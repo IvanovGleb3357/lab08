@@ -25,11 +25,11 @@ def core_events_dm():
    @task
    def insert_joined_tables():
       client = Client(
-            host='85.192.33.20',
-            port=9000,
-            user='gleb_ivanov',
-            password='',
-            database='gleb_ivanov'
+            host=os.getenv('CLICKHOUSE_HOST'),
+            port=int(os.getenv('CLICKHOUSE_PORT', 8123)),
+            username=os.getenv('CLICKHOUSE_USER'),
+            password=os.getenv('CLICKHOUSE_PASSWORD'),
+            database=os.getenv('CLICKHOUSE_DATABASE')
       )
       #принудительно удаляем дубли
       client.execute("OPTIMIZE TABLE core_browser_events FINAL;")
